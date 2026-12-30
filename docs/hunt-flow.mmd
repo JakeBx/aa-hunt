@@ -1,0 +1,15 @@
+flowchart TB
+    human["Human investigator<br/>Hypothesis and scope"] --> hunt
+    model["Candidate model<br/>Inference"] --> hunt
+    data["Trajectories and scope<br/>Monitors and telemetry"] --> hunt
+    data --> scan["B · Full scan<br/>Fixed rubric"]
+    hunt["A · Hunt loop<br/>Plan, test, revise or stop"] <-->|Queries and results| tools["Read-only tools<br/>Scout, logs and joins"]
+    hunt --> judge
+    scan --> judge
+    alerts["C · Historical<br/>SecEng alerts"] --> judge
+    labels["Held-out labels"] -.-> judge
+    judge["Human adjudication<br/>Review and match events"] --> report["Detections and costs<br/>Evidence and control gaps"]
+    classDef arm fill:#e1efff,stroke:#356796,color:#132f51
+    classDef review fill:#dcf6ea,stroke:#217358,color:#103e31
+    class hunt,scan,alerts arm
+    class judge,report review
